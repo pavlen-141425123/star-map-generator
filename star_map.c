@@ -123,7 +123,7 @@ int get_valid_month() {
 int get_valid_year() {
     char buffer[100];
     while (1) {
-        printf("Year (-2000 to 3000): ");
+        printf("Year (0 to 2000): ");
         if (!fgets(buffer, sizeof(buffer), stdin)) exit(0);
         clean_string(buffer);
 

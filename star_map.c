@@ -87,7 +87,7 @@ int get_valid_continent() {
     }
 }
 
-// 2. ROBUST MONTH INPUT
+// 2. MONTH INPUT
 int get_valid_month() {
     char buffer[100];
     const char *months[] = {
@@ -153,14 +153,15 @@ void load_stars() {
     fclose(f);
 }
 
+//Local Sidereal Time
 double calculate_lst(int year, int month, double lon) {
     int day = 15; 
     double hour = 22.0;
     if (month <= 2) { year -= 1; month += 12; }
-    double a = floor(year / 100.0);
-    double b = 2 - a + floor(a / 4.0);
-    double jd = floor(365.25 * (year + 4716)) + floor(30.6001 * (month + 1)) + day + b - 1524.5 + (hour / 24.0);
-    double d = jd - 2451545.0;
+    double century = floor(year / 100.0);
+    double gregorian_factor = 2 - century + floor(century / 4.0);
+    double julian_date = floor(365.25 * (year + 4716)) + floor(30.6001 * (month + 1)) + day + gregorian_factor - 1524.5 + (hour / 24.0);
+    double d = julian_date - 2451545.0;
     double gmst = 18.697374558 + 24.06570982441908 * d;
     double lst = fmod(gmst + (lon / 15.0), 24.0);
     if (lst < 0) lst += 24.0;
@@ -169,20 +170,26 @@ double calculate_lst(int year, int month, double lon) {
 
 Point project_star(Star s, double lst, double lat) {
     Point p;
+    // Right Ascenscion
     double ra_rad = to_rad(s.ra * 15.0);
+    // Declination
     double dec_rad = to_rad(s.dec);
     double lat_rad = to_rad(lat);
     double lst_rad = to_rad(lst * 15.0);
+    //Hour Angle
     double ha = lst_rad - ra_rad;
 
     double sin_alt = sin(dec_rad) * sin(lat_rad) + cos(dec_rad) * cos(lat_rad) * cos(ha);
+    //Altitude
     double alt = asin(sin_alt);
 
     if (alt < 0) { p.visible = 0; return p; }
     p.visible = 1;
 
+    //Azimuth
     double cos_az = (sin(dec_rad) - sin(alt) * sin(lat_rad)) / (cos(alt) * cos(lat_rad));
-    if (cos_az > 1) cos_az = 1; if (cos_az < -1) cos_az = -1;
+    if (cos_az > 1) cos_az = 1;
+    if (cos_az < -1) cos_az = -1;
     double az = acos(cos_az);
     if (sin(ha) > 0) az = 2 * PI - az;
 

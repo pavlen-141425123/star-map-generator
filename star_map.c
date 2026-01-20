@@ -43,7 +43,7 @@ Continent continents[] = {
 };
 int cont_count = 7;
 
-// --- INPUT HELPERS (The Safety Catch) ---
+// --- INPUT HELPERS  ---
 
 // Safe string cleaner (removes newline)
 void clean_string(char *str) {
@@ -54,13 +54,13 @@ void clean_string(char *str) {
 // Case-insensitive compare
 int str_equals_ci(const char *a, const char *b) {
     while (*a && *b) {
-        if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) return 0;
+        if (tolower(*a) != tolower(*b)) return 0;
         a++; b++;
     }
     return *a == *b;
 }
 
-// 1. ROBUST CONTINENT INPUT
+// 1. CONTINENT INPUT
 int get_valid_continent() {
     char buffer[100];
     while (1) {
@@ -119,7 +119,7 @@ int get_valid_month() {
     }
 }
 
-// 3. ROBUST YEAR INPUT
+// 3. YEAR INPUT
 int get_valid_year() {
     char buffer[100];
     while (1) {
@@ -137,7 +137,7 @@ int get_valid_year() {
     }
 }
 
-// --- MATH & DRAWING (Same as before) ---
+// --- MATH & DRAWING ---
 
 double to_rad(double deg) { return deg * (PI / 180.0); }
 

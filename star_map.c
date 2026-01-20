@@ -177,9 +177,9 @@ Point project_star(Star s, double lst, double lat) {
     double lat_rad = to_rad(lat);
     double lst_rad = to_rad(lst * 15.0);
     //Hour Angle
-    double ha = lst_rad - ra_rad;
+    double hour_angle = lst_rad - ra_rad;
 
-    double sin_alt = sin(dec_rad) * sin(lat_rad) + cos(dec_rad) * cos(lat_rad) * cos(ha);
+    double sin_alt = sin(dec_rad) * sin(lat_rad) + cos(dec_rad) * cos(lat_rad) * cos(hour_angle);
     //Altitude
     double alt = asin(sin_alt);
 
@@ -191,7 +191,7 @@ Point project_star(Star s, double lst, double lat) {
     if (cos_az > 1) cos_az = 1;
     if (cos_az < -1) cos_az = -1;
     double az = acos(cos_az);
-    if (sin(ha) > 0) az = 2 * PI - az;
+    if (sin(hour_angle) > 0) az = 2 * PI - az;
 
     double radius = (PI / 2.0) - alt;
     double screen_scale = HEIGHT / 2.2;
